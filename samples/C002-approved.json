@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "2026.1",
+  "run_id": "610f2d7184e043d18adfd7b2a242caaf",
+  "client_id": "C002",
+  "generated_at": "2026-12-31T21:31:40.074879Z",
+  "as_of": "2026-12-31",
+  "relationship_manager": "RM-104",
+  "status": "complete",
+  "released": true,
+  "highest_severity": "high",
+  "review": {
+    "status": "approved",
+    "reasons": [
+      "high-severity findings: 2"
+    ],
+    "decision": {
+      "action": "approve",
+      "reviewer": "Sample Reviewer",
+      "decided_at": "2026-12-31T21:31:40.068946Z",
+      "comment": "Client will be called today",
+      "revised_summary": null
+    }
+  },
+  "summary": {
+    "text": "5 findings need attention, 2 of high severity. Unusually large payment: Payment of 85,000.00 USD on 2026-12-18, counterparty Overseas account holder, category transfer. The median of 51 debit transactions is 1,246.77 USD. Portfolio no longer matches a conservative profile: Equity is 74.13% against a target of 25%; fixed income is 18.90% against a target of 55%; cash is 2.62% against a target of 15%. Possible duplicate payment: 2 payments of 4,200.00 USD to Building contractor between 2026-12-08 and 2026-12-09. Spending is rising: Typical monthly spending rose 49.32%, from 5,423.64 to 8,098.39 USD. Cash reserve is low: Cash of 18,000.00 USD covers 2.22 months of typical spending; the minimum is 3.",
+    "source": "template",
+    "fallback_reason": null
+  },
+  "superseded_summary": null,
+  "snapshot": {
+    "currency": "USD",
+    "cash_balance": "18000.00",
+    "total_wealth": "688000.00",
+    "transactions_analyzed": 63
+  },
+  "findings": [
+    {
+      "fingerprint": "ccee5679e12867a0",
+      "check": "unusual_amount",
+      "severity": "high",
+      "title": "Unusually large payment",
+      "detail": "Payment of 85,000.00 USD on 2026-12-18, counterparty Overseas account holder, category transfer. The median of 51 debit transactions is 1,246.77 USD.",
+      "evidence": [
+        {
+          "label": "payment amount",
+          "value": "85000.00",
+          "unit": "USD",
+          "threshold": "5000"
+        },
+        {
+          "label": "median amount",
+          "value": "1246.77",
+          "unit": "USD",
+          "threshold": null
+        },
+        {
+          "label": "deviation score",
+          "value": "66.95",
+          "unit": "score",
+          "threshold": "3.5"
+        }
+      ],
+      "transaction_ids": [
+        "C002-T062"
+      ],
+      "history": {
+        "times_reported": 0,
+        "first_reported_at": null
+      }
+    },
+    {
+      "fingerprint": "c6f17570c00e17ed",
+      "check": "allocation_drift",
+      "severity": "high",
+      "title": "Portfolio no longer matches a conservative profile",
+      "detail": "Equity is 74.13% against a target of 25%; fixed income is 18.90% against a target of 55%; cash is 2.62% against a target of 15%.",
+      "evidence": [
+        {
+          "label": "equity weight",
+          "value": "74.13",
+          "unit": "%",
+          "threshold": null
+        },
+        {
+          "label": "equity target",
+          "value": "25",
+          "unit": "%",
+          "threshold": null
+        },
+        {
+          "label": "equity drift",
+          "value": "49.13",
+          "unit": "percentage points",
+          "threshold": "10"
+        },
+        {
+          "label": "fixed income weight",
+          "value": "18.90",
+          "unit": "%",
+          "threshold": null
+        },
+        {
+          "label": "fixed income target",
+          "value": "55",
+          "unit": "%",
+          "threshold": null
+        },
+        {
+          "label": "fixed income drift",
+          "value": "36.10",
+          "unit": "percentage points",
+          "threshold": "10"
+        },
+        {
+          "label": "cash weight",
+          "value": "2.62",
+          "unit": "%",
+          "threshold": null
+        },
+        {
+          "label": "cash target",
+          "value": "15",
+          "unit": "%",
+          "threshold": null
+        },
+        {
+          "label": "cash drift",
+          "value": "12.38",
+          "unit": "percentage points",
+          "threshold": "10"
+        }
+      ],
+      "transaction_ids": [],
+      "history": {
+        "times_reported": 0,
+        "first_reported_at": null
+      }
+    },
+    {
+      "fingerprint": "2797e50216ace5ba",
+      "check": "duplicate_payment",
+      "severity": "medium",
+      "title": "Possible duplicate payment",
+      "detail": "2 payments of 4,200.00 USD to Building contractor between 2026-12-08 and 2026-12-09.",
+      "evidence": [
+        {
+          "label": "payment amount",
+          "value": "4200.00",
+          "unit": "USD",
+          "threshold": null
+        },
+        {
+          "label": "matching payments",
+          "value": "2",
+          "unit": "payments",
+          "threshold": null
+        },
+        {
+          "label": "possible overpayment",
+          "value": "4200.00",
+          "unit": "USD",
+          "threshold": null
+        }
+      ],
+      "transaction_ids": [
+        "C002-T058",
+        "C002-T060"
+      ],
+      "history": {
+        "times_reported": 0,
+        "first_reported_at": null
+      }
+    },
+    {
+      "fingerprint": "ee6a1ab00479e29c",
+      "check": "spending_trend",
+      "severity": "medium",
+      "title": "Spending is rising",
+      "detail": "Typical monthly spending rose 49.32%, from 5,423.64 to 8,098.39 USD.",
+      "evidence": [
+        {
+          "label": "increase in monthly spending",
+          "value": "49.32",
+          "unit": "%",
+          "threshold": "25"
+        },
+        {
+          "label": "earlier monthly spending",
+          "value": "5423.64",
+          "unit": "USD",
+          "threshold": null
+        },
+        {
+          "label": "recent monthly spending",
+          "value": "8098.39",
+          "unit": "USD",
+          "threshold": null
+        }
+      ],
+      "transaction_ids": [],
+      "history": {
+        "times_reported": 0,
+        "first_reported_at": null
+      }
+    },
+    {
+      "fingerprint": "43533d86b9d18c70",
+      "check": "low_cash",
+      "severity": "medium",
+      "title": "Cash reserve is low",
+      "detail": "Cash of 18,000.00 USD covers 2.22 months of typical spending; the minimum is 3.",
+      "evidence": [
+        {
+          "label": "cash balance",
+          "value": "18000.00",
+          "unit": "USD",
+          "threshold": null
+        },
+        {
+          "label": "monthly spending",
+          "value": "8098.39",
+          "unit": "USD",
+          "threshold": null
+        },
+        {
+          "label": "months covered",
+          "value": "2.22",
+          "unit": "months",
+          "threshold": "3"
+        }
+      ],
+      "transaction_ids": [],
+      "history": {
+        "times_reported": 0,
+        "first_reported_at": null
+      }
+    }
+  ],
+  "recommendations": [
+    {
+      "finding": "ccee5679e12867a0",
+      "check": "unusual_amount",
+      "priority": "high",
+      "action": "Confirm with the client that they authorised this transaction and what it was for."
+    },
+    {
+      "finding": "c6f17570c00e17ed",
+      "check": "allocation_drift",
+      "priority": "high",
+      "action": "Discuss rebalancing towards the target, after checking suitability and tax impact."
+    },
+    {
+      "finding": "2797e50216ace5ba",
+      "check": "duplicate_payment",
+      "priority": "medium",
+      "action": "Ask the client whether both payments were intended, and request a refund if not."
+    },
+    {
+      "finding": "ee6a1ab00479e29c",
+      "check": "spending_trend",
+      "priority": "medium",
+      "action": "Review the increase with the client and update the cash-flow plan if it will last."
+    },
+    {
+      "finding": "43533d86b9d18c70",
+      "check": "low_cash",
+      "priority": "medium",
+      "action": "Agree how to rebuild the cash reserve before making any new illiquid investment."
+    }
+  ],
+  "checks": [
+    {
+      "check": "unusual_amount",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "duplicate_payment",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "spending_trend",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "allocation_drift",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "low_cash",
+      "status": "completed",
+      "reason": null
+    }
+  ],
+  "issues": [],
+  "failure": null
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "2026.1",
+  "run_id": "c3a80599765f47d883bb1ef365ad8c58",
+  "client_id": "C004",
+  "generated_at": "2026-12-31T21:31:41.348306Z",
+  "as_of": "2026-12-31",
+  "relationship_manager": "RM-207",
+  "status": "partial",
+  "released": false,
+  "highest_severity": null,
+  "review": {
+    "status": "pending",
+    "reasons": [
+      "the analysis is incomplete"
+    ],
+    "decision": null
+  },
+  "summary": {
+    "text": "The completed checks found nothing that needs attention. The allocation drift check did not run: the cash balance or holdings are incomplete. The low cash check did not run: the cash balance is missing. 8 invalid records were left out.",
+    "source": "template",
+    "fallback_reason": null
+  },
+  "superseded_summary": null,
+  "snapshot": {
+    "currency": "USD",
+    "cash_balance": null,
+    "total_wealth": null,
+    "transactions_analyzed": 60
+  },
+  "findings": [],
+  "recommendations": [],
+  "checks": [
+    {
+      "check": "unusual_amount",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "duplicate_payment",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "spending_trend",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "allocation_drift",
+      "status": "skipped",
+      "reason": "the cash balance or holdings are incomplete"
+    },
+    {
+      "check": "low_cash",
+      "status": "skipped",
+      "reason": "the cash balance is missing"
+    }
+  ],
+  "issues": [
+    {
+      "source": "portfolio",
+      "message": "cash_balance is missing",
+      "record": null
+    },
+    {
+      "source": "holding",
+      "message": "market_value: Field required",
+      "record": "Private credit fund"
+    },
+    {
+      "source": "transaction",
+      "message": "amount: Input should be greater than 0",
+      "record": "C004-X01"
+    },
+    {
+      "source": "transaction",
+      "message": "booked_on: Field required",
+      "record": "C004-X03"
+    },
+    {
+      "source": "transaction",
+      "message": "direction: Input should be 'debit' or 'credit'",
+      "record": "C004-X06"
+    },
+    {
+      "source": "transaction",
+      "message": "amount: Input should be a finite number",
+      "record": "C004-X07"
+    },
+    {
+      "source": "transaction",
+      "message": "currency is not USD",
+      "record": "C004-X02"
+    },
+    {
+      "source": "transaction",
+      "message": "booked_on is outside the statement period",
+      "record": "C004-X04"
+    },
+    {
+      "source": "transaction",
+      "message": "transaction_id is already used by another record",
+      "record": "C004-T010"
+    }
+  ],
+  "failure": null
+}

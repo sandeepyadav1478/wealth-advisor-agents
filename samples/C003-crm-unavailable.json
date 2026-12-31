@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "policy_version": "2026.1",
+  "run_id": "ee7fd2f0bab1469eaf8b2f3c07bb11cc",
+  "client_id": "C003",
+  "generated_at": "2026-12-31T21:31:40.732476Z",
+  "as_of": "2026-12-31",
+  "relationship_manager": null,
+  "status": "partial",
+  "released": false,
+  "highest_severity": null,
+  "review": {
+    "status": "pending",
+    "reasons": [
+      "the analysis is incomplete"
+    ],
+    "decision": null
+  },
+  "summary": {
+    "text": "The completed checks found nothing that needs attention. The allocation drift check did not run: the client's risk profile is unavailable.",
+    "source": "template",
+    "fallback_reason": null
+  },
+  "superseded_summary": null,
+  "snapshot": {
+    "currency": "USD",
+    "cash_balance": "42000.00",
+    "total_wealth": "547000.00",
+    "transactions_analyzed": 72
+  },
+  "findings": [],
+  "recommendations": [],
+  "checks": [
+    {
+      "check": "unusual_amount",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "duplicate_payment",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "spending_trend",
+      "status": "completed",
+      "reason": null
+    },
+    {
+      "check": "allocation_drift",
+      "status": "skipped",
+      "reason": "the client's risk profile is unavailable"
+    },
+    {
+      "check": "low_cash",
+      "status": "completed",
+      "reason": null
+    }
+  ],
+  "issues": [
+    {
+      "source": "crm",
+      "message": "CRM returned HTTP 503",
+      "record": null
+    }
+  ],
+  "failure": null
+}

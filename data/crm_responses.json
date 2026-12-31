@@ -1,0 +1,35 @@
+{
+  "C001": {
+    "status": 200,
+    "body": {
+      "client_id": "C001",
+      "full_name": "Sample Client One",
+      "email": "c001@example.com",
+      "risk_profile": "balanced",
+      "relationship_manager": "RM-104"
+    }
+  },
+  "C002": {
+    "status": 200,
+    "body": {
+      "client_id": "C002",
+      "full_name": "Sample Client Two",
+      "email": "c002@example.com",
+      "risk_profile": "conservative",
+      "relationship_manager": "RM-104"
+    }
+  },
+  "C003": {
+    "status": 503
+  },
+  "C004": {
+    "status": 200,
+    "body": {
+      "client_id": "C004",
+      "full_name": "Sample Client Four",
+      "email": "c004@example.com",
+      "risk_profile": "balanced",
+      "relationship_manager": "RM-207"
+    }
+  }
+}

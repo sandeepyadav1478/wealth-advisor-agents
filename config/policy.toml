@@ -1,0 +1,51 @@
+# Every threshold the checks use. The version is written into each report,
+# so a past report can be traced to the rules that produced it.
+version = "2026.1"
+currency = "USD"
+review_window_days = 90
+non_spending_categories = ["investment", "internal_transfer"]
+
+[unusual_amount]
+minimum_history = 6
+minimum_amount = 5000
+minimum_median_multiple = 2
+modified_z_score = 3.5
+high_amount = 50000
+high_wealth_share_percent = 5
+
+[duplicate_payment]
+window_days = 3
+minimum_amount = 100
+high_amount = 50000
+
+[spending_trend]
+recent_months = 3
+minimum_earlier_months = 3
+maximum_increase_percent = 25
+
+[allocation_drift]
+maximum_drift_points = 10
+high_drift_points = 20
+
+[allocation_drift.targets.conservative]
+equity = 25
+fixed_income = 55
+alternatives = 5
+cash = 15
+
+[allocation_drift.targets.balanced]
+equity = 50
+fixed_income = 35
+alternatives = 5
+cash = 10
+
+[allocation_drift.targets.growth]
+equity = 75
+fixed_income = 15
+alternatives = 5
+cash = 5
+
+[low_cash]
+spending_months = 3
+minimum_months = 3
+high_months = 1
