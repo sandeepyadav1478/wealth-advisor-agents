@@ -37,6 +37,7 @@ class DraftSummaryTool(Tool[DraftSummary, str]):
     _INSTRUCTIONS = (
         "You write short briefings for a wealth advisor. Use only the facts given. "
         "Write one paragraph of plain text, at most 120 words, most serious finding first. "
+        "Cover every finding, with only its one or two most important figures. "
         "Copy every figure exactly as written. Do not calculate, round, estimate or add figures, "
         "dates, causes or advice. Call the person 'the client'."
     )
